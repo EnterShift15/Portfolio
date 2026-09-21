@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { handleUpload, type HandleUploadBody } from '@vercel/blob/client'
-import { applyCors } from './_lib/auth'
-import { verifyToken } from './_lib/auth'
+import { applyCors } from './_lib/auth.js'
+import { verifyToken } from './_lib/auth.js'
 
 /**
  * Client-upload handshake for Vercel Blob.

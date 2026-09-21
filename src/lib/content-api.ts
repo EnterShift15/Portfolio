@@ -37,7 +37,34 @@ export const update = (resource: string, id: string, body: any) => req(`/${resou
 export const remove = (resource: string, id: string) => req(`/${resource}?id=${id}`, { method: 'DELETE' })
 export const getSingleton = (name: string) => req(`/${name}`)
 export const saveSingleton = (name: string, body: any) => req(`/${name}`, { method: 'PUT', body: JSON.stringify(body) })
-export const seed = () => req('/seed', { method: 'POST' })
+
+/** Default content payload (from the bundled content) to seed the database. */
+export function buildSeedPayload() {
+  return {
+    projects: C.projects,
+    experience: C.experience,
+    services: C.services,
+    tech: C.tech,
+    academic: [C.academic],
+    skills: [
+      ...C.skillsTech.map((s) => ({ kind: 'tech', label: s.label, level: s.level })),
+      ...C.skillsSoft.map((label) => ({ kind: 'soft', label })),
+    ],
+    about: {
+      tagline: C.ui.tagline,
+      heroTitle1: C.ui.heroTitle1,
+      heroTitle2: C.ui.heroTitle2,
+      heroLead: C.ui.heroLead,
+      heroRight: C.ui.heroRight,
+      paras: C.aboutParas,
+      formacion: C.aboutSide.formacionV,
+      enfoque: C.aboutSide.enfoqueV,
+      ubicacion: C.aboutSide.ubicacionV,
+    },
+    contact: C.contact,
+  }
+}
+export const seed = () => req('/seed', { method: 'POST', body: JSON.stringify(buildSeedPayload()) })
 
 /* ---------- resolved content (defaults + API overrides) ---------- */
 export type Resolved = {

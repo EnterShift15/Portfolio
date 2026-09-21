@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
-import { getDb, LIST_COLLECTIONS, META_COLLECTION } from './_lib/db'
-import { applyCors } from './_lib/auth'
+import { getDb, LIST_COLLECTIONS, META_COLLECTION } from './_lib/db.js'
+import { applyCors } from './_lib/auth.js'
 
 /**
  * Public endpoint. Returns all portfolio content from the database.

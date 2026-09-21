@@ -1,5 +1,5 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
-import { signToken, applyCors } from './_lib/auth'
+import { signToken, applyCors } from './_lib/auth.js'
 
 export default function handler(req: VercelRequest, res: VercelResponse) {
   if (applyCors(req, res)) return
