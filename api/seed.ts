@@ -28,7 +28,21 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       report[name] = withOrder.length
     }
 
-    await seedList('projects', body.projects)
+    // Projects: insert any project (matched by title) that isn't in the DB yet.
+    // This lets new projects added to the default content appear on seed
+    // without duplicating the ones already there or touching edited ones.
+    {
+      const coll = db.collection('projects')
+      let added = 0
+      let order = await coll.countDocuments({})
+      for (const p of (body.projects || [])) {
+        if (!(await coll.findOne({ title: p.title }))) {
+          await coll.insertOne({ ...p, order: order++ })
+          added++
+        }
+      }
+      report['projects'] = added
+    }
     await seedList('experience', body.experience)
     await seedList('services', body.services)
     await seedList('tech', body.tech)

@@ -191,6 +191,20 @@ export const projects: Project[] = [
     images: ['brandi-1.jpg', 'brandi-2.jpg', 'brandi-3.jpg', 'brandi-4.jpg', 'brandi-5.jpg'],
     link: { href: 'https://estudiobrandi.com/', label: ui.viewSite },
   },
+  {
+    cat: { es: 'Desarrollo Full-Stack', en: 'Full-Stack Development' },
+    title: 'DR Simulation Racing',
+    badge: { es: 'SaaS a medida', en: 'Custom SaaS' },
+    desc: { es: 'Plataforma web integral para un local de simracing: landing dinámica, sistema de turnos online con seña por Mercado Pago, panel de administración y un motor de fidelidad que acredita horas por piloto y dispara notificaciones por WhatsApp. Todo en una sola app Next.js sobre MongoDB, desplegada con Docker.', en: 'All-in-one web platform for a sim racing venue: a dynamic landing page, an online booking system with Mercado Pago deposits, an admin dashboard, and a loyalty engine that tracks hours per driver and triggers WhatsApp notifications. Built as a single Next.js app on MongoDB, deployed with Docker.' },
+    meta: [
+      { k: { es: 'Problema', en: 'Problem' }, v: { es: 'El local gestionaba reservas y clientes de forma manual, sin control de pagos ni un programa de fidelización.', en: 'The venue managed bookings and customers manually, with no payment control or loyalty program.' } },
+      { k: { es: 'Solución', en: 'Solution' }, v: { es: 'Diseñé una plataforma unificada (landing + turnero + admin + API) con reservas, seña online y fidelidad automatizada.', en: 'I designed a unified platform (landing + booking + admin + API) with reservations, online deposits and automated loyalty.' } },
+      { k: { es: 'Rol', en: 'Role' }, v: { es: 'Desarrollador full-stack: arquitectura, backend, frontend, integraciones y despliegue.', en: 'Full-stack developer: architecture, backend, frontend, integrations and deployment.' } },
+      { k: { es: 'Destacado', en: 'Highlight' }, v: { es: 'Motor de fidelidad por piloto (horas acumuladas, premios cruzados) y pagos con Mercado Pago vía webhook.', en: 'Per-driver loyalty engine (accumulated hours, unlockable rewards) and Mercado Pago payments via webhook.' } },
+    ],
+    stack: ['Next.js 14', 'React', 'Tailwind CSS', 'Node.js', 'MongoDB Atlas', 'Mongoose', 'Mercado Pago', 'n8n', 'Evolution API (WhatsApp)', 'JWT', 'Docker', 'EasyPanel'],
+    images: ['dr-1.jpg', 'dr-2.jpg', 'dr-3.jpg', 'dr-4.jpg', 'dr-5.jpg', 'dr-6.jpg', 'dr-7.jpg', 'dr-8.jpg', 'dr-9.jpg', 'dr-10.jpg'],
+  },
 ]
 
 export const academic = {
