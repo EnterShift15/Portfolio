@@ -35,6 +35,20 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     await seedList('academic', body.academic)
     await seedList('skills', body.skills)
 
+    // Attach images to projects that were created without any (by title).
+    if (body.projectImages && typeof body.projectImages === 'object') {
+      const projects = db.collection('projects')
+      let patched = 0
+      for (const [title, imgs] of Object.entries(body.projectImages as Record<string, string[]>)) {
+        const r = await projects.updateOne(
+          { title, $or: [{ images: { $exists: false } }, { images: { $size: 0 } }] },
+          { $set: { images: imgs } }
+        )
+        patched += r.modifiedCount
+      }
+      report['projectImages'] = patched
+    }
+
     const meta = db.collection('meta')
     if (body.about && !(await meta.findOne({ _id: 'about' as any }))) {
       await meta.insertOne({ _id: 'about' as any, ...body.about })

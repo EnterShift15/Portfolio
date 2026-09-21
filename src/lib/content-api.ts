@@ -62,6 +62,11 @@ export function buildSeedPayload() {
       ubicacion: C.aboutSide.ubicacionV,
     },
     contact: C.contact,
+    // Attach images (by filename in /assets) to projects that were created
+    // without images. Applied only when the project's images array is empty.
+    projectImages: {
+      'LGA Autoestética': ['lga-1.jpg', 'lga-2.jpg', 'lga-3.jpg', 'lga-4.jpg', 'lga-5.jpg', 'lga-6.jpg', 'lga-7.jpg', 'lga-8.jpg', 'lga-9.jpg'],
+    } as Record<string, string[]>,
   }
 }
 export const seed = () => req('/seed', { method: 'POST', body: JSON.stringify(buildSeedPayload()) })
