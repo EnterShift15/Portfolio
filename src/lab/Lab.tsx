@@ -165,7 +165,8 @@ function Detail({ p, lang, onClose }: { p: Proj; lang: Lang; onClose: () => void
 
 export default function Lab() {
   const [lang, setLang] = useState<Lang>('es')
-  const [reduced, setReduced] = useState(false)
+  // Juan quiere las animaciones siempre activas, aunque el sistema pida reducir movimiento.
+  const reduced: boolean = false
   const [active, setActive] = useState(0)
   const [marks, setMarks] = useState([0, 0.1, 0.3, 0.8, 0.95])
   const [open, setOpen] = useState<number | null>(null)
@@ -196,15 +197,6 @@ export default function Lab() {
     l.href = 'https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;500&display=swap'
     document.head.appendChild(l)
     return () => { document.head.removeChild(l) }
-  }, [])
-
-  useEffect(() => {
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const forced = new URLSearchParams(window.location.search).get('motion') === 'full' // solo para pruebas
-    const on = () => setReduced(mq.matches && !forced)
-    on()
-    mq.addEventListener('change', on)
-    return () => mq.removeEventListener('change', on)
   }, [])
 
   // hero: entrada elástica de las palabras (una vez)
