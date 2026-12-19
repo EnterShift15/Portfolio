@@ -219,9 +219,9 @@
 .lab-bh { display: block; padding-bottom: 12px; border-bottom: 1px solid #17171733; margin: 0 0 6px; opacity: .75; }
 
 /* loader con el logo */
-.lab-loader { position: fixed; inset: 0; z-index: 200; background: #000; color: #fff; display: grid; place-items: center; transition: transform .85s cubic-bezier(.76,0,.24,1); }
+.lab-loader { position: fixed; inset: 0; z-index: 200; background: #000; color: #fff; display: grid; place-items: center; transition: transform .5s cubic-bezier(.76,0,.24,1); }
 .lab-loader.out { transform: translateY(-100%); }
-.lab-loader-logo { width: min(46vw, 420px); animation: lablogo 1.5s cubic-bezier(.2,.7,.2,1) both; }
+.lab-loader-logo { width: min(46vw, 420px); animation: lablogo .75s cubic-bezier(.2,.7,.2,1) both; }
 .lab-loader-logo img { display: block; width: 100%; }
 @keyframes lablogo { from { clip-path: inset(0 100% 0 0); transform: scale(.82) rotate(-3deg); filter: blur(10px) } 60% { filter: blur(0) } to { clip-path: inset(0 0 0 0); transform: none; filter: none } }
 .lab-loader-n { position: absolute; left: var(--pad); bottom: calc(var(--pad) + 14px); font-size: 14px !important; opacity: .8 !important; }
@@ -329,3 +329,10 @@
 /* sin desborde horizontal en el celular: las pestañas scrollean dentro de su columna */
 .lab-about-main { min-width: 0; }
 @media (max-width: 860px) { .lab-about-wrap { grid-template-columns: minmax(0, 1fr); } .lab-role { overflow-wrap: anywhere; } }
+
+/* celular: sin desenfoques animados, que traban la carga en teléfonos */
+@media (max-width: 860px) {
+  .lab-hero-bg i { animation: none; filter: none; will-change: auto; background-image: none; -webkit-mask-image: radial-gradient(circle, #000 0%, transparent 70%); mask-image: radial-gradient(circle, #000 0%, transparent 70%); }
+  .lab-loader-logo { animation-name: lablogo-m; }
+}
+@keyframes lablogo-m { from { clip-path: inset(0 100% 0 0); transform: scale(.9) } to { clip-path: inset(0 0 0 0); transform: none } }

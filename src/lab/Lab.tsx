@@ -57,13 +57,13 @@ function Loader({ onDone }: { onDone: () => void }) {
   const [n, setN] = useState(0)
   const [out, setOut] = useState(false)
   useEffect(() => {
-    const t0 = performance.now(), D = 1700
+    const t0 = performance.now(), D = 800
     let raf = 0
     const tick = (now: number) => {
       const r = clamp((now - t0) / D)
       setN(Math.round((1 - Math.pow(1 - r, 3)) * 100))
       if (r < 1) raf = requestAnimationFrame(tick)
-      else { setOut(true); setTimeout(onDone, 900) }
+      else { setOut(true); setTimeout(onDone, 550) }
     }
     raf = requestAnimationFrame(tick)
     document.body.style.overflow = 'hidden'
@@ -71,7 +71,7 @@ function Loader({ onDone }: { onDone: () => void }) {
   }, [onDone])
   return (
     <div className={`lab-loader ${out ? 'out' : ''}`} role="status" aria-label="Cargando / Loading">
-      <div className="lab-loader-logo"><img src="/assets/brand/logo-jnb.png" alt="" /></div>
+      <div className="lab-loader-logo"><img src="/assets/brand/logo-jnb.webp" alt="" /></div>
       <p className="lb-mono lab-loader-n">{String(n).padStart(3, '0')}</p>
       <div className="lab-loader-bar"><i style={{ transform: `scaleX(${n / 100})` }} /></div>
     </div>
@@ -428,7 +428,7 @@ export default function Lab() {
       <div className="lab-runway" ref={runway}>
         <div className="lab-frame" ref={frame}>
           <section className="lab-end" id="contacto" aria-label={UI.marks[4][lang]}>
-            <div className="lab-hero-bg lab-end-bg" aria-hidden="true"><i className="o1" /><i className="o2" /><i className="o3" /><b /><img src="/assets/brand/logo-jnb.png" alt="" /></div>
+            <div className="lab-hero-bg lab-end-bg" aria-hidden="true"><i className="o1" /><i className="o2" /><i className="o3" /><b /><img src="/assets/brand/logo-jnb.webp" alt="" /></div>
             <p className="lb-mono">{UI.contactH[lang]}</p>
             <h2>{UI.end[0][lang]}<br />{UI.end[1][lang]}</h2>
             <p className="lb-end-sub">{UI.endSub[lang]}</p>
